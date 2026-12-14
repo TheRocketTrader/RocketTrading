@@ -1,99 +1,185 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090f1e">
-<title>RocketTrading — Find your next trade</title>
-<style>
-:root{--bg:#080e1b;--panel:#101a2c;--line:#263954;--text:#f4f7ff;--muted:#9eacc4;--blue:#4b8cff;--cyan:#5de0e6;--green:#7ce0b1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#172d51 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:#080e1bee;backdrop-filter:blur(15px);border-bottom:1px solid #1d2a40}
-.nav{height:74px;display:flex;align-items:center;gap:26px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;letter-spacing:-.7px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#65dff0,#3978f6);display:grid;place-items:center;color:#06101e;font-size:20px}.brand span{color:var(--cyan)}
-nav{display:flex;gap:22px;margin-left:20px}nav a{color:var(--muted);text-decoration:none;font-weight:650}nav a:hover{color:#fff}.navright{margin-left:auto;display:flex;gap:10px}
-.btn{border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:#14213a;color:var(--text);font-weight:700}.btn:hover{border-color:#578ce0}.btn.primary{background:linear-gradient(110deg,#3978f6,#4c9cf6);border:0;color:white}.hero{padding:58px 0 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:34px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.4px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px}
-h1{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-2.8px;margin:16px 0}.gradient{background:linear-gradient(100deg,#fff 20%,#75dfea 65%,#79a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:590px;margin:0 0 24px}.heroactions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-card{border:1px solid #2b4263;background:linear-gradient(145deg,#152844,#0d1729);border-radius:22px;padding:23px;box-shadow:0 25px 80px #0005}.statrow{display:flex;justify-content:space-between;align-items:center}.statrow strong{font-size:27px}.statrow span{color:var(--muted);font-size:12px}.mini-cards{display:flex;gap:12px;margin-top:20px}.mini{flex:1;min-width:0;background:#0a1425;border:1px solid #2a3b57;border-radius:13px;padding:10px}.mini .emoji{font-size:28px}.mini b{display:block;font-size:12px;margin-top:6px}.mini small{color:var(--muted);font-size:10px}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 17px}.sectionhead h2{font-size:24px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:210px;position:relative}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:white;outline:none}.toolbar select,.field input,.field textarea,.field select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:white;outline:none}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,#121f34,#0e1728);border:1px solid #263954;border-radius:17px;padding:15px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#527fc0}.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--cyan);background:#163449;padding:5px 8px;border-radius:6px}.condition{font-size:11px;color:var(--muted)}.art{height:140px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#254a7a,#111e34 70%);display:grid;place-items:center;font-size:67px}.card h3{font-size:16px;margin:13px 0 2px}.owner{font-size:12px;color:var(--muted)}.cardbottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #24344d}.value{font-weight:800;color:var(--green)}.want{font-size:11px;color:var(--muted);margin-top:7px}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:42px;border:1px dashed var(--line);border-radius:16px}
-.matchbox{margin:42px 0;background:linear-gradient(110deg,#14294a,#122039);border:1px solid #34537c;border-radius:20px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:22px}.matchbox h2{margin:0 0 5px;font-size:22px}.matchbox p{margin:0;color:var(--muted);max-width:640px}.matchicon{font-size:42px}
-footer{border-top:1px solid #1e2c43;margin-top:55px;padding:24px 0 36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.modalback{position:fixed;inset:0;background:#020611c9;display:none;place-items:center;padding:20px;z-index:30}.modalback.show{display:grid}.modal{width:min(520px,100%);background:#101b2e;border:1px solid #344866;border-radius:18px;padding:22px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0 0 15px}.x{background:transparent;border:0;color:var(--muted);font-size:25px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c0cbe0;font-weight:700}.field input,.field textarea,.field select{width:100%}.field textarea{min-height:65px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{font-size:11px;color:var(--muted);margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#183b35;border:1px solid #3a8a70;color:#dfffee;padding:11px 16px;border-radius:10px;display:none;z-index:50}.toast.show{display:block}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-card{max-width:500px}.grid{grid-template-columns:repeat(2,1fr)}nav{margin-left:0;gap:13px}.nav{gap:15px}}
-@media(max-width:580px){.wrap{padding:0 16px}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.brand{font-size:18px}nav{order:3;width:100%;overflow:auto;padding:4px 0} .navright .btn:first-child{display:none}.hero{padding:38px 0 20px}h1{letter-spacing:-1.7px}.grid{grid-template-columns:1fr}.art{height:160px}.matchbox{align-items:flex-start}.formrow{grid-template-columns:1fr}.sectionhead{align-items:flex-start;flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RocketTrading — Pokémon Trading</title>
+  <meta name="description" content="Find Pokémon card trades with collectors on RocketTrading.">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--text:#edf4ff;--muted:#9aabc4;--cyan:#57d9f5;--blue:#638cff;--green:#6ee7b7;--red:#ff8290}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#132746 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{border-bottom:1px solid #ffffff14;background:#080d18d9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07101f;font-size:20px}
+    .nav-actions{display:flex;align-items:center;gap:10px}.user-label{color:var(--muted);font-size:13px}
+    .btn{border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:var(--panel2);color:var(--text);font-weight:700}.btn:hover{border-color:var(--cyan)}.btn.primary{background:linear-gradient(110deg,var(--cyan),#8ab5ff);border:0;color:#07101f}.btn.ghost{background:transparent}
+    .hero{padding:70px 0 42px;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.04;letter-spacing:-2.5px;margin:14px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;max-width:590px}.hero-art{border:1px solid #36506e;border-radius:25px;padding:28px;background:linear-gradient(145deg,#172c4a,#101a2c);box-shadow:0 25px 80px #0006}.orbit{height:190px;border:1px solid #4b759c;border-radius:50%;display:grid;place-items:center;transform:rotate(-13deg);position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #4b759c;border-radius:50%;inset:22px;transform:rotate(30deg)}.orbit:after{inset:48px;transform:rotate(-35deg)}.rocket{font-size:70px;transform:rotate(13deg);filter:drop-shadow(0 8px 18px #57d9f577)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:28px 0 18px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.7px}.section-head p{margin:4px 0 0;color:var(--muted)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.field{background:#0d1626;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;min-width:0}.toolbar input{flex:1;min-width:180px}.toolbar select{min-width:150px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.listing{background:linear-gradient(160deg,#152238,#101827);border:1px solid var(--line);border-radius:17px;padding:18px;min-height:190px;display:flex;flex-direction:column;gap:10px}.listing-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 8px;border-radius:7px;background:#20354e;color:var(--cyan)}.listing h3{font-size:19px;margin:2px 0}.listing p{margin:0;color:var(--muted);font-size:13px}.listing-bottom{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.empty{grid-column:1/-1;border:1px dashed #3a4b66;border-radius:16px;padding:35px;text-align:center;color:var(--muted)}
+    footer{margin-top:65px;border-top:1px solid #ffffff14;padding:25px 0 40px;color:var(--muted);font-size:13px}
+    .modal{position:fixed;inset:0;background:#020611c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.dialog{width:min(460px,100%);background:#111b2d;border:1px solid #344761;border-radius:18px;padding:24px;box-shadow:0 25px 90px #0009;max-height:90vh;overflow:auto}.dialog h2{margin:0 0 5px}.dialog>p{color:var(--muted);margin:0 0 18px;font-size:13px}.form{display:grid;gap:12px}.form label{display:grid;gap:6px;font-size:13px;color:#c8d5e8}.form input,.form select,.form textarea{width:100%}.form textarea{resize:vertical;min-height:75px}.form-actions{display:flex;gap:9px;margin-top:5px}.form-actions>*{flex:1}.switch{font-size:13px;color:var(--muted);text-align:center;margin-top:15px}.switch a{color:var(--cyan);cursor:pointer}.message{font-size:13px;min-height:20px;color:var(--green)}.message.error{color:var(--red)}.hidden{display:none!important}
+    @media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.wrap{width:min(100% - 26px,1120px)}.nav{height:66px}.user-label{display:none}.brand{font-size:18px}.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.6px}.section-head{align-items:start;flex-direction:column}}
+  </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <div class="brand"><div class="logo">➤</div>ROCKET<span>TRADING</span></div>
-  <nav><a href="#discover">Discover</a><a href="#matching">Trade matches</a><a href="#how">How it works</a></nav>
-  <div class="navright"><button class="btn" onclick="showToast('Member accounts are coming in the next build.')">Log in</button><button class="btn primary" onclick="openModal()">＋ List a card</button></div>
+  <div class="brand"><div class="logo">↗</div>RocketTrading</div>
+  <div class="nav-actions"><span id="userLabel" class="user-label"></span><button id="loginBtn" class="btn ghost">Log in</button><button id="signupBtn" class="btn primary">Join free</button><button id="logoutBtn" class="btn ghost hidden">Log out</button></div>
 </div></header>
 <main class="wrap">
-<section class="hero">
- <div><div class="eyebrow"><span class="dot"></span> THE POKÉMON TRADING COMMUNITY</div>
-  <h1>Find your next<br><span class="gradient">great trade.</span></h1>
-  <p>Discover cards collectors are offering, find the cards you're chasing, and connect over your next Pokémon trade.</p>
-  <div class="heroactions"><button class="btn primary" onclick="document.querySelector('#discover').scrollIntoView({behavior:'smooth'})">Explore trades ↗</button><button class="btn" onclick="openModal()">＋ Post a card</button></div>
- </div>
- <div class="hero-card"><div class="statrow"><div><span>ROCKETTRADING EXCHANGE</span><br><strong>Trade smarter.</strong></div><div style="font-size:35px">🚀</div></div><div class="mini-cards">
-  <div class="mini"><div class="emoji">🟣</div><b>Chase cards</b><small>Find your wishlist</small></div><div class="mini"><div class="emoji">⚡</div><b>Make offers</b><small>Start a trade</small></div><div class="mini"><div class="emoji">✨</div><b>Collect more</b><small>Build your set</small></div>
- </div></div>
-</section>
-<section id="discover">
- <div class="sectionhead"><div><h2>Discover available trades</h2><p>Explore cards other collectors are open to trading.</p></div><button class="btn small" onclick="openModal()">＋ Add listing</button></div>
- <div class="toolbar"><div class="search"><input id="search" placeholder="Search cards, sets, or users…" oninput="renderCards()"></div><select id="sort" onchange="renderCards()"><option value="new">Newest first</option><option value="low">Value: low to high</option><option value="high">Value: high to low</option></select><select id="rarity" onchange="renderCards()"><option value="all">All rarities</option><option>Special Illustration Rare</option><option>Illustration Rare</option><option>Ultra Rare</option><option>Double Rare</option></select></div>
- <div class="grid" id="cards"></div>
-</section>
-<section class="matchbox" id="matching"><div><div class="eyebrow">SMARTER COLLECTING</div><h2>Find cards that match your wishlist.</h2><p>Tell RocketTrading what you have and what you're looking for. The matching tool will help surface listings that could make a good trade.</p></div><div class="matchicon">🎯</div><button class="btn primary" onclick="openWishlist()">Build my wishlist</button></section>
-<section id="how"><div class="sectionhead"><div><h2>Trading, made simpler.</h2><p>A straightforward way to discover potential trades.</p></div></div><div class="grid">
- <article class="card"><div class="art">🗂️</div><h3>1. List what you have</h3><p class="owner">Add a card, its condition, estimated value, and what you'd like in return.</p></article>
- <article class="card"><div class="art">🔎</div><h3>2. Find a match</h3><p class="owner">Search listings or compare them with cards on your wishlist.</p></article>
- <article class="card"><div class="art">🤝</div><h3>3. Discuss the trade</h3><p class="owner">Review the details and agree on terms before arranging an exchange.</p></article>
- </div></section>
-<footer><div><strong style="color:#eaf2ff">ROCKETTRADING</strong> · A community for collectors.</div><div>Independent fan-made concept. Not affiliated with or endorsed by Nintendo, Creatures, GAME FREAK, or The Pokémon Company.</div></footer>
+  <section class="hero">
+    <div><div class="eyebrow">The Pokémon trading community</div><h1>Your next great trade starts <span>here.</span></h1><p>Discover cards collectors are offering, share what you're looking for, and find your next trade partner.</p><button class="btn primary" id="heroJoin">Create your account&nbsp; ↗</button></div>
+    <div class="hero-art"><div class="orbit"><div class="rocket">🚀</div></div><p style="text-align:center;color:#b9cbe2;margin:20px 0 0">Collect. Connect. Trade.</p></div>
+  </section>
+  <section>
+    <div class="section-head"><div><div class="eyebrow">Community marketplace</div><h2>Discover listings</h2><p>Cards offered by RocketTrading members.</p></div><button class="btn primary" id="addBtn">＋ List a card</button></div>
+    <div class="toolbar"><input id="search" class="field" placeholder="Search Pokémon cards..."><select id="conditionFilter" class="field"><option value="">All conditions</option><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Damaged</option></select></div>
+    <div id="listings" class="grid"><div class="empty">Loading community listings…</div></div>
+  </section>
 </main>
-<div class="modalback" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal">
- <div class="modalhead"><h2 id="modalTitle">List a Pokémon card</h2><button class="x" onclick="closeModal()" aria-label="Close">×</button></div>
- <form id="listingForm">
-  <div class="field"><label for="cardName">Card name</label><input id="cardName" required maxlength="70" placeholder="e.g. Mew ex — Paldean Fates"></div>
-  <div class="formrow"><div class="field"><label for="rarityInput">Rarity</label><select id="rarityInput"><option>Special Illustration Rare</option><option>Illustration Rare</option><option>Ultra Rare</option><option>Double Rare</option><option>Other</option></select></div><div class="field"><label for="condition">Condition</label><select id="condition"><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Damaged</option></select></div></div>
-  <div class="formrow"><div class="field"><label for="value">Estimated value ($)</label><input id="value" type="number" min="0" step=".01" placeholder="e.g. 125"></div><div class="field"><label for="owner">Display name</label><input id="owner" maxlength="30" placeholder="Collector name"></div></div>
-  <div class="field"><label for="wants">What are you looking for?</label><textarea id="wants" maxlength="180" placeholder="e.g. Giratina V alt art, sealed product, or similar value"></textarea></div>
-  <button class="btn primary" type="submit" style="width:100%">Publish demo listing</button>
-  <p class="note">Prototype note: listings are saved only in this browser. Public accounts, image uploads, and real trade messaging will be added with a secure database.</p>
- </form>
+<footer><div class="wrap">© <span id="year"></span> RocketTrading. Built for collectors, by collectors.</div></footer>
+
+<div class="modal" id="authModal"><div class="dialog">
+  <h2 id="authTitle">Welcome to RocketTrading</h2><p id="authSubtitle">Log in to find your next trade.</p>
+  <form id="authForm" class="form">
+    <label id="usernameWrap" class="hidden">Username<input id="username" class="field" minlength="3" maxlength="24" autocomplete="username" placeholder="YourCollectorName"></label>
+    <label>Email<input id="email" class="field" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="password" class="field" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+    <div id="authMessage" class="message" role="status"></div>
+    <div class="form-actions"><button type="button" class="btn" data-close="authModal">Cancel</button><button id="authSubmit" type="submit" class="btn primary">Log in</button></div>
+  </form>
+  <div class="switch"><span id="switchText">New here?</span> <a id="switchAuth">Create an account</a></div>
 </div></div>
-<div class="modalback" id="wishlistModal" role="dialog" aria-modal="true"><div class="modal">
- <div class="modalhead"><h2>Build your wishlist</h2><button class="x" onclick="closeWishlist()" aria-label="Close">×</button></div>
- <div class="field"><label for="wishlist">Cards you're looking for</label><textarea id="wishlist" placeholder="One card per line, e.g.&#10;Giratina V — Lost Origin&#10;Bubble Mew — Paldean Fates"></textarea></div>
- <button class="btn primary" onclick="saveWishlist()" style="width:100%">Find matching listings</button>
- <p class="note">Your wishlist stays in this browser in this prototype.</p><div id="matches" style="margin-top:14px"></div>
+
+<div class="modal" id="listingModal"><div class="dialog">
+  <h2>List a Pokémon card</h2><p>Share what you're offering with the community.</p>
+  <form id="listingForm" class="form">
+    <label>Card name<input id="cardName" class="field" required maxlength="100" placeholder="e.g. Mew ex"></label>
+    <label>Set name (optional)<input id="setName" class="field" maxlength="100" placeholder="e.g. Paldean Fates"></label>
+    <label>Condition<select id="condition" class="field" required><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Damaged</option></select></label>
+    <label>Trade notes (optional)<textarea id="notes" class="field" maxlength="500" placeholder="What kind of cards are you interested in?"></textarea></label>
+    <div id="listingMessage" class="message" role="status"></div>
+    <div class="form-actions"><button type="button" class="btn" data-close="listingModal">Cancel</button><button type="submit" class="btn primary">Publish listing</button></div>
+  </form>
 </div></div>
-<div class="toast" id="toast" role="status"></div>
+
 <script>
-const starter=[
-{name:"Mew ex",set:"Paldean Fates",rarity:"Special Illustration Rare",condition:"Near Mint",value:980,owner:"PokeCollector",wants:"Giratina V alt art or comparable SIR",emoji:"🩷"},
-{name:"Giratina V",set:"Lost Origin",rarity:"Alternate Art",condition:"Near Mint",value:820,owner:"CardQuest",wants:"Mew ex SIR, high-end trades",emoji:"🐉"},
-{name:"Magikarp",set:"Paldea Evolved",rarity:"Illustration Rare",condition:"Near Mint",value:115,owner:"HoloHunter",wants:"Other illustration rares",emoji:"🐟"},
-{name:"Charizard ex",set:"151",rarity:"Special Illustration Rare",condition:"Lightly Played",value:190,owner:"TrainerNova",wants:"Vintage or modern SIRs",emoji:"🔥"},
-{name:"Gengar VMAX",set:"Fusion Strike",rarity:"Alternate Art",condition:"Near Mint",value:430,owner:"GhostType",wants:"Giratina, Mew, or sealed trades",emoji:"👻"},
-{name:"Mewtwo VSTAR",set:"Crown Zenith",rarity:"Gold Secret Rare",condition:"Near Mint",value:105,owner:"StarCollector",wants:"Other gold cards",emoji:"🟣"}
-];
-let listings=JSON.parse(localStorage.getItem("rt-listings")||"null")||starter;
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderCards(){
- const q=document.getElementById('search').value.toLowerCase(),r=document.getElementById('rarity').value,sort=document.getElementById('sort').value;
- let items=listings.filter(x=>(x.name+" "+x.set+" "+x.owner+" "+x.wants).toLowerCase().includes(q)&&(r==="all"||x.rarity===r));
- if(sort==="low")items.sort((a,b)=>a.value-b.value);if(sort==="high")items.sort((a,b)=>b.value-a.value);
- document.getElementById('cards').innerHTML=items.length?items.map((x,i)=>`<article class="card"><div class="cardtop"><span class="tag">${escapeHTML(x.rarity)}</span><span class="condition">${escapeHTML(x.condition)}</span></div><div class="art">${escapeHTML(x.emoji||"🃏")}</div><h3>${escapeHTML(x.name)}</h3><div class="owner">${escapeHTML(x.set)} · Listed by ${escapeHTML(x.owner||"Collector")}</div><div class="want">WANTS: ${escapeHTML(x.wants||"Open to offers")}</div><div class="cardbottom"><span class="value">${x.value?("$"+Number(x.value).toLocaleString()):"Value not set"}</span><button class="btn small" onclick="showToast('Trade requests will be enabled when member accounts are added.')">Propose trade</button></div></article>`).join(""):'<div class="empty">No listings match that search. Try another card name or rarity.</div>';
-}
-function openModal(){document.getElementById('listingModal').classList.add('show')}function closeModal(){document.getElementById('listingModal').classList.remove('show')}
-document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();const x={name:document.getElementById('cardName').value.trim(),set:"Community listing",rarity:document.getElementById('rarityInput').value,condition:document.getElementById('condition').value,value:Number(document.getElementById('value').value)||0,owner:document.getElementById('owner').value.trim()||"You",wants:document.getElementById('wants').value.trim()||"Open to offers",emoji:"🃏"};listings.unshift(x);localStorage.setItem("rt-listings",JSON.stringify(listings));renderCards();e.target.reset();closeModal();showToast("Your demo listing has been added!");document.getElementById('discover').scrollIntoView({behavior:'smooth'});});
-function openWishlist(){document.getElementById('wishlistModal').classList.add('show');document.getElementById('wishlist').value=localStorage.getItem('rt-wishlist')||""}function closeWishlist(){document.getElementById('wishlistModal').classList.remove('show')}
-function saveWishlist(){const raw=document.getElementById('wishlist').value;localStorage.setItem('rt-wishlist',raw);const terms=raw.toLowerCase().split('\n').map(x=>x.trim()).filter(Boolean);const found=listings.filter(x=>terms.some(t=>x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));document.getElementById('matches').innerHTML=found.length?'<strong>Potential matches</strong><ul>'+found.map(x=>'<li>'+escapeHTML(x.name)+' — '+escapeHTML(x.set)+'</li>').join('')+'</ul>':'<span class="owner">No exact name matches yet. Try a shorter card name or browse all listings.</span>'}
-let toastTimer;function showToast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-renderCards();
+(() => {
+  // Add your Supabase Project URL and Publishable key below.
+  // These are the only Supabase values that belong in this public website.
+  const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+  const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+  const $ = (id) => document.getElementById(id);
+  const configured = SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("PASTE_") &&
+    SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
+    !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+  let client = null, currentUser = null, allListings = [], authMode = "login";
+
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const showModal = id => $(id).classList.add("open");
+  const closeModal = id => $(id).classList.remove("open");
+  const setMessage = (id, msg, error=false) => { $(id).textContent=msg; $(id).classList.toggle("error",error); };
+
+  function updateAuthUI(){
+    $("loginBtn").classList.toggle("hidden",!!currentUser);
+    $("signupBtn").classList.toggle("hidden",!!currentUser);
+    $("logoutBtn").classList.toggle("hidden",!currentUser);
+    $("userLabel").textContent=currentUser ? "Signed in" : "";
+  }
+  function setAuthMode(mode){
+    authMode=mode;
+    const signup=mode==="signup";
+    $("authTitle").textContent=signup?"Create your account":"Welcome back";
+    $("authSubtitle").textContent=signup?"Join the RocketTrading community.":"Log in to manage your listings.";
+    $("usernameWrap").classList.toggle("hidden",!signup);
+    $("username").required=signup;
+    $("password").autocomplete=signup?"new-password":"current-password";
+    $("authSubmit").textContent=signup?"Create account":"Log in";
+    $("switchText").textContent=signup?"Already have an account?":"New to RocketTrading?";
+    $("switchAuth").textContent=signup?"Log in":"Create an account";
+    setMessage("authMessage","");
+  }
+  function renderListings(){
+    const q=$("search").value.trim().toLowerCase(), condition=$("conditionFilter").value;
+    const rows=allListings.filter(x=>(!condition||x.condition===condition) &&
+      [x.card_name,x.set_name,x.trade_notes,x.profiles?.username].some(v=>String(v||"").toLowerCase().includes(q)));
+    $("listings").innerHTML=rows.length?rows.map(x=>`
+      <article class="listing">
+        <div class="listing-top"><span class="tag">${esc(x.condition||"Condition not set")}</span><span style="color:#8296b4;font-size:12px">POKÉMON TCG</span></div>
+        <div><h3>${esc(x.card_name)}</h3><p>${esc(x.set_name||"Set not specified")}</p></div>
+        ${x.trade_notes?`<p>${esc(x.trade_notes)}</p>`:""}
+        <div class="listing-bottom"><span>Offered by ${esc(x.profiles?.username||"RocketTrading member")}</span><span>${new Date(x.created_at).toLocaleDateString()}</span></div>
+      </article>`).join(""):`<div class="empty">${configured?"No listings found yet. Be the first to list a card!":"Connect Supabase to load community listings."}</div>`;
+  }
+  async function loadListings(){
+    if(!client){allListings=[];renderListings();return;}
+    $("listings").innerHTML='<div class="empty">Loading community listings…</div>';
+    const {data,error}=await client.from("listings").select("id,card_name,set_name,condition,trade_notes,created_at,user_id,profiles(username)").order("created_at",{ascending:false}).limit(100);
+    if(error){$("listings").innerHTML='<div class="empty">Could not load listings. Please refresh and try again.</div>';console.error(error);return;}
+    allListings=data||[];renderListings();
+  }
+  async function refreshUser(){
+    if(!client)return;
+    const {data}=await client.auth.getUser();currentUser=data?.user||null;updateAuthUI();
+  }
+  $("loginBtn").onclick=()=>{setAuthMode("login");showModal("authModal")};
+  $("signupBtn").onclick=$("heroJoin").onclick=()=>{setAuthMode("signup");showModal("authModal")};
+  $("logoutBtn").onclick=async()=>{const {error}=await client.auth.signOut();if(error)alert(error.message);else{currentUser=null;updateAuthUI();await loadListings();}};
+  $("switchAuth").onclick=()=>setAuthMode(authMode==="login"?"signup":"login");
+  $("addBtn").onclick=()=>{if(!client){alert("The website owner needs to finish the Supabase connection first.");return;}if(!currentUser){setAuthMode("login");showModal("authModal");return;}setMessage("listingMessage","");$("listingForm").reset();showModal("listingModal");};
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+  $("authForm").onsubmit=async e=>{
+    e.preventDefault();if(!client)return;
+    const email=$("email").value.trim(),password=$("password").value;
+    $("authSubmit").disabled=true;setMessage("authMessage",authMode==="signup"?"Creating account…":"Logging in…");
+    try{
+      if(authMode==="signup"){
+        const username=$("username").value.trim();
+        if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){setMessage("authMessage","Use 3–24 letters, numbers, or underscores for your username.",true);return;}
+        const {data,error}=await client.auth.signUp({email,password,options:{data:{username}}});
+        if(error)throw error;
+        if(data.user){
+          if(data.session){
+            const {error:profileError}=await client.from("profiles").insert({id:data.user.id,username});
+            if(profileError)throw profileError;
+            currentUser=data.user;updateAuthUI();closeModal("authModal");await loadListings();
+          }else{
+            setMessage("authMessage","Check your email to confirm your account. Then log in. If email confirmation is disabled, you can log in now.");
+          }
+        }
+      }else{
+        const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;
+        await refreshUser();closeModal("authModal");await loadListings();
+      }
+    }catch(err){setMessage("authMessage",err.message||"Something went wrong.",true);}
+    finally{$("authSubmit").disabled=false;}
+  };
+  $("listingForm").onsubmit=async e=>{
+    e.preventDefault();if(!currentUser)return;
+    const entry={user_id:currentUser.id,card_name:$("cardName").value.trim(),set_name:$("setName").value.trim()||null,condition:$("condition").value,trade_notes:$("notes").value.trim()||null};
+    const submit=e.submitter; if(submit)submit.disabled=true;setMessage("listingMessage","Publishing listing…");
+    try{const {error}=await client.from("listings").insert(entry);if(error)throw error;closeModal("listingModal");await loadListings();}
+    catch(err){setMessage("listingMessage",err.message||"Could not publish listing.",true);}
+    finally{if(submit)submit.disabled=false;}
+  };
+  $("search").addEventListener("input",renderListings);$("conditionFilter").addEventListener("change",renderListings);
+  $("year").textContent=new Date().getFullYear();
+
+  if(!configured){
+    $("listings").innerHTML='<div class="empty">Your RocketTrading design is ready. Add your Supabase Project URL and publishable key in index.html to activate accounts and shared listings.</div>';
+    updateAuthUI();
+  }else{
+    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    client.auth.onAuthStateChange(async(_event,session)=>{currentUser=session?.user||null;updateAuthUI();});
+    refreshUser().then(loadListings);
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
